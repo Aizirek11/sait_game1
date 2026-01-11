@@ -1,0 +1,44 @@
+{% extends 'games/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="games-grid">
+    {% for game in games %}
+    <div class="game-card">
+        {% if game.cover_image %}
+            <img src="{{ game.cover_image.url }}" alt="{{ game.title }}">
+        {% else %}
+            <img src="{% static 'img/default_game.png' %}" alt="{{ game.title }}">
+        {% endif %}
+
+        <h3>{{ game.title }}</h3>
+        <p>{{ game.genre.name }}</p>
+        <p>Рейтинг: {{ game.rating }} ⭐</p>
+
+        {% if user.is_authenticated %}
+        <form action="{% url 'toggle_favorite' game.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="favorite-btn">
+                {% if game.id in user_favorites %}
+                    ❤️
+                {% else %}
+                    🤍
+                {% endif %}
+            </button>
+        </form>
+        {% endif %}
+
+        {% if game.external_link %}
+        <p><a href="{{ game.external_link }}" target="_blank">Подробнее</a></p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+
+
+
+
+
+

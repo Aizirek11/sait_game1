@@ -1,0 +1,66 @@
+/* Сетка карточек */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+/* Карточка игры */
+.game-card {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.game-card:hover {
+    transform: scale(1.05);
+}
+
+.game-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Страница деталей */
+.game-detail {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.game-detail img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.game-detail h2 {
+    margin-top: 15px;
+    font-size: 28px;
+    color: #ff4b5c;
+}
+
+.game-detail p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.game-detail a {
+    color: #ff4b5c;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.game-detail a:hover {
+    color: #ff1c3a;
+}
+
+
+
+
+
